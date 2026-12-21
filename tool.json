@@ -1,16 +1,28 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "federalcompetitions",
+  "title": "Federal Competitions",
+  "description": "Look up a GC Jobs posting by number, see how many applications passed the initial filter and compare similar federal job advertisements.",
+  "category": "money",
+  "tags": [
+    "GC Jobs",
+    "competition number",
+    "federal public service",
+    "applications",
+    "automated screening",
+    "inventories",
+    "IT-02",
+    "process number",
+    "PSC",
+    "AS-02",
+    "recruitment"
+  ],
+  "icon": "folder-search",
+  "url": "/federalcompetitions/",
+  "source": "https://github.com/jsdyer/federalcompetitions",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Public Service Commission advertisement records for 2024–25 and 2025–26, plus a partial 2026–27 file. Suppressed counts stay hidden."
   }
 }

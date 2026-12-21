@@ -1,40 +1,88 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="clay">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#441930">
+<meta name="description" content="{{DESCRIPTION}}">
+<title>How many applications did a federal job receive? · CoolCode</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+<a class="skip" href="#lookup">Skip to the search</a>
+<header>
+ <nav class="wrap"><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="./classifications/">Browse job levels</a><a href="#sources">Sources</a></nav>
+ <div class="wrap mast">
+ <div class="type">
+ <div class="eyebrow">GC Jobs &nbsp; / &nbsp; Canadian hiring records</div>
+ <h1>{{TITLE}}</h1>
+ <p class="deck">{{DESCRIPTION}}</p>
+ {{COMMITMENTS}}
+ </div>
+ <svg class="art" viewBox="0 0 350 212" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <path d="M39 189H312" stroke="#a66885" stroke-width="2"/>
+ <g transform="rotate(-9 116 116)">
+ <rect x="39" y="37" width="207" height="145" rx="7" fill="#d27d86"/>
+ <path d="M39 64V29Q39 21 47 21H92L109 40H228V64Z" fill="#d27d86"/>
+ <rect x="51" y="47" width="175" height="117" fill="#ffe8f5"/>
+ </g>
+ <g transform="rotate(5 155 128)">
+ <path d="M73 156V27Q73 17 83 17H154L167 31H247V154Z" fill="#ffbd47"/>
+ <path d="M84 41H236V158H84Z" fill="#fff5da" stroke="#531933" stroke-width="2"/>
+ <g stroke="#a5778d" stroke-width="4"><path d="M99 54H156M99 65H205M99 76H183M99 87H161M99 98H206"/></g>
+ </g>
+ <path d="M44 105H258L245 185H58Z" fill="#f36d50" stroke="#41152e" stroke-width="3"/>
+ <rect x="78" y="122" width="90" height="43" rx="4" fill="#ffc764" stroke="#41152e" stroke-width="3"/>
+ <rect x="86" y="130" width="74" height="27" fill="#fff4de"/>
+ <text x="123" y="149" text-anchor="middle" font-family="monospace" font-size="18" font-weight="800" fill="#4a1b35">IT–02</text>
+ <g transform="rotate(-7,228,90)"><path d="M258 128L303 182" stroke="#2c172c" stroke-width="25" stroke-linecap="round"/>
+ <path d="M261 132L303 182" stroke="#ffd0b0" stroke-width="13" stroke-linecap="round"/>
+ <circle cx="227" cy="87" r="57" fill="#feda7f" stroke="#311129" stroke-width="4"/>
+ <circle cx="227" cy="87" r="46" fill="#fff7e7" stroke="#311129" stroke-width="3"/>
+ <path stroke="#8d3155" stroke-width="7" d="M194 71H238M194 85H260M194 99H224M201 112H244"/></g>
+ <path d="M301 24v25m-13-13h26m8 24v12m-6-6h12" stroke="#ffdc93" stroke-width="3"/>
+ </svg>
+ </div>
+</header>
+<main class="wrap">
+ <!-- common-use-links -->
+ <section id="lookup" aria-label="Advertisement search">
+ <form id="form">
+ <label for="query">Reference, process number, job level or words from the title</label>
+ <div class="search"><input type="search" id="query" placeholder="Try IT-02, analyst or a GC Jobs number" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="165"><button class="go">Find postings</button></div>
+ <div class="actions"><span>Try</span><button type="button" data-preset="it">IT-02</button><button type="button" data-preset="inv">A recurring inventory</button><button type="button" data-preset="hidden">Withheld counts</button><button id="clear-filters" type="button">Clear filters</button></div>
+ <div class="filters">
+ <label>Fiscal year<select id="year"><option value="">All files</option></select></label>
+ <label>Audience<select id="audience"><option value="">Both</option><option>External</option><option>Internal</option></select></label>
+ <label>Posting<select id="type"><option value="">All types</option><option>Regular</option><option>Inventory</option><option>Alternate</option></select></label>
+ <label>Job levels<select id="level"><option value="">Any</option><option value="one">Single</option><option value="multi">Multiple</option></select></label>
+ <label>Order<select id="order"><option value="latest">Latest closing</option><option value="most">Most applications</option><option value="fewest">Fewest applications</option></select></label>
+ </div>
+ </form>
+ <p class="micro" id="coverage">Opening three dated files…</p>
+ </section>
+ <div id="status" role="status"></div>
+ <div class="board">
+ <section id="record" tabindex="-1" aria-label="Selected advertisement"><!-- first-record --></section>
+ <section class="listing" id="list"><div class="listhead"><h2>Search results</h2><a href="./classifications/">All levels ↗</a></div>
+ <div id="results"></div><button id="more" hidden>Show more postings</button></section>
+ </div>
+ <section class="also"><h2>Follow the numbers</h2>
+ <div class="related"><a href="./classifications/"><b>Application counts by level</b>Compare regular internal and external ads separately.</a><a href="/paygrid/"><b>Pay Grid</b>Look up the agreement and pay steps for a classification.</a>
+ <a href="/jobadcompare/"><b>Job Ad Compare</b>Check pay and shifts in Job Bank postings.</a>
+ <a href="/publicservicepulse/"><b>Public Service Pulse</b>Explore how federal employees described their workplace.</a></div></section>
+ <section id="sources">
+ <h2>How to read these files</h2><p>Each result is one advertisement in one fiscal-year file. A posting can fill more than one vacancy. An inventory can appear in several files. Never add those counts together. Status and closing dates are as recorded at the time of the extract.</p>
+ <p>“Filtered in” counts applications that passed the automated screen. These files do not report interviews, offers or your chance of being hired. An asterisk in the source means a count was suppressed. Missing and suppressed figures are excluded from medians.</p>
+ <p>To check a row, open the matching CSV and look for its CAR_CHC_ID or reference number. The published totals are TOTAL_SUBMITTED_SUP and TOTAL_IN_SUP. A long list of classifications may be truncated by the publisher.</p>
+ <div id="files"><!-- files --></div>
+ <p>Source · <a href="https://open.canada.ca/data/en/dataset/e61c8587-2cc9-4775-b34e-f1041ad00410">Public Service Commission of Canada</a> · <a href="https://www.canada.ca/en/public-service-commission/services/publications/advertisements-public-service.html">Field definitions</a> · <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>
+ <p>Searches stay in your browser. Share links contain only a public file year and record ID. CoolCode is independent of the Government of Canada.</p>
+ </section>
+</main>
+<footer class="wrap">By Jeffrey Dyer <a href="{{SOURCE_URL}}">Code &amp; methods</a> {{ISSUE_LINK}}</footer>
 </body>
 </html>
